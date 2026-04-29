@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeMove — Plano de Crescimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3B82F6;
+    --indigo: #6366F1;
+    --green: #10B981;
+    --yellow: #F59E0B;
+    --red: #EF4444;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--gray-50); color: var(--gray-800); min-height: 100vh; }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, var(--blue), var(--indigo));
+    color: white;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header-left h1 { font-size: 22px; font-weight: 700; }
+  .header-left p { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+  .progress-block { text-align: right; }
+  .progress-label { font-size: 12px; opacity: 0.85; margin-bottom: 6px; }
+  .progress-bar-wrap { background: rgba(255,255,255,0.2); border-radius: 99px; height: 8px; width: 220px; }
+  .progress-bar { background: white; height: 8px; border-radius: 99px; transition: width 0.4s; }
+  .progress-count { font-size: 12px; opacity: 0.85; margin-top: 4px; text-align: right; }
+
+  /* ── Tabs ── */
+  .tabs-wrap { background: white; border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 10; }
+  .tabs { display: flex; gap: 0; padding: 0 32px; overflow-x: auto; }
+  .tab {
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-500);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab:hover { color: var(--blue); }
+  .tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .tab-badge {
+    background: var(--gray-100);
+    color: var(--gray-500);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 99px;
+  }
+  .tab.active .tab-badge { background: #EFF6FF; color: var(--blue); }
+  .tab-badge.done { background: #D1FAE5; color: #059669; }
+
+  /* ── Content ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 32px 24px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Section header ── */
+  .section-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .section-subtitle { font-size: 14px; color: var(--gray-500); margin-bottom: 28px; }
+
+  /* ── Post card ── */
+  .post-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .post-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .post-card.done { opacity: 0.65; }
+  .post-card.done .post-body { text-decoration: line-through; text-decoration-color: var(--gray-300); }
+
+  .post-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .post-header-left { display: flex; align-items: center; gap: 10px; }
+  .post-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-whatsapp { background: #DCFCE7; color: #15803D; }
+  .tag-reddit   { background: #FEF3C7; color: #B45309; }
+  .tag-instagram{ background: #F3E8FF; color: #7C3AED; }
+  .post-title { font-size: 14px; font-weight: 600; color: var(--gray-700); }
+  .post-tip   { font-size: 12px; color: var(--gray-400); font-style: italic; }
+
+  .post-body {
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--gray-700);
+    white-space: pre-wrap;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .post-footer {
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .post-footer-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-copy { background: var(--gray-100); color: var(--gray-700); }
+  .btn-copy:hover { background: var(--gray-200); }
+  .btn-copy.copied { background: #D1FAE5; color: #059669; }
+
+  .check-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    cursor: pointer;
+  }
+  .check-label input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--green); cursor: pointer; }
+
+  .timing-badge {
+    font-size: 11px;
+    background: #EFF6FF;
+    color: var(--blue);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+  .timeline-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; color: var(--gray-700); }
+  .timeline-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .timeline-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .dot-blue   { background: var(--blue); }
+  .dot-orange { background: var(--yellow); }
+  .dot-green  { background: var(--green); }
+  .dot-purple { background: var(--indigo); }
+  .timeline-info { flex: 1; }
+  .timeline-info strong { font-size: 13px; font-weight: 600; color: var(--gray-700); }
+  .timeline-info p { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+  .timeline-day { font-size: 12px; font-weight: 600; color: var(--gray-400); white-space: nowrap; }
+
+  /* ── Instagram ── */
+  .ig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  @media(max-width: 620px) { .ig-grid { grid-template-columns: 1fr; } }
+
+  .ig-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .ig-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--gray-700); }
+  .ig-field { margin-bottom: 10px; }
+  .ig-field label { font-size: 11px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+  .ig-field .value { font-size: 13px; color: var(--gray-700); line-height: 1.5; }
+
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li input[type=checkbox] { margin-top: 2px; accent-color: var(--blue); flex-shrink: 0; }
+
+  .slide-list { list-style: none; counter-reset: slide; }
+  .slide-item {
+    counter-increment: slide;
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    align-items: flex-start;
+  }
+  .slide-item:last-child { border-bottom: none; }
+  .slide-num {
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, var(--blue), var(--indigo));
+    color: white;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .slide-content strong { font-size: 13px; font-weight: 600; color: var(--gray-700); display: block; }
+  .slide-content p { font-size: 12px; color: var(--gray-500); margin-top: 2px; line-height: 1.45; }
+
+  .caption-block {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--gray-700);
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+  }
+  .hashtag-block {
+    font-size: 12px;
+    color: var(--blue);
+    line-height: 1.8;
+    word-break: break-word;
+  }
+
+  /* ── Placeholder ── */
+  .placeholder {
+    background: white;
+    border: 2px dashed var(--gray-200);
+    border-radius: 12px;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .placeholder-icon { font-size: 40px; margin-bottom: 12px; }
+  .placeholder h3 { font-size: 16px; font-weight: 600; color: var(--gray-600); }
+  .placeholder p  { font-size: 13px; color: var(--gray-400); margin-top: 6px; }
+
+  /* ── Responsive ── */
+  @media(max-width: 600px) {
+    .header { padding: 20px; }
+    .tabs { padding: 0 16px; }
+    .content { padding: 20px 16px; }
+    .progress-bar-wrap { width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>🏠 WeMove — Plano de Crescimento</h1>
+    <p>Primeira onda de divulgação orgânica</p>
+  </div>
+  <div class="progress-block">
+    <div class="progress-label">Posts publicados</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+    <div class="progress-count" id="progressCount">0 de 6 concluídos</div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('whatsapp')">
+      💬 WhatsApp <span class="tab-badge" id="badge-whatsapp">3</span>
+    </div>
+    <div class="tab" onclick="showTab('reddit')">
+      🔴 Reddit <span class="tab-badge" id="badge-reddit">3</span>
+    </div>
+    <div class="tab" onclick="showTab('instagram')">
+      📸 Instagram <span class="tab-badge" id="badge-instagram">Perfil + Post 1</span>
+    </div>
+    <div class="tab" onclick="showTab('producthunt')">
+      🚀 Product Hunt <span class="tab-badge">Em breve</span>
+    </div>
+    <div class="tab" onclick="showTab('afiliados')">
+      🤝 Afiliados <span class="tab-badge">Em breve</span>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ══════════════════════════════════════════
+       WHATSAPP
+  ══════════════════════════════════════════ -->
+  <div class="section active" id="section-whatsapp">
+    <div class="section-title">Mensagens para WhatsApp</div>
+    <div class="section-subtitle">Tom: útil, não spam. Poste em grupos de mudança, decoração e imóveis com intervalo de pelo menos 3 dias entre grupos.</div>
+
+    <div class="timeline">
+      <div class="timeline-title">📅 Calendário sugerido</div>
+      <div class="timeline-row">
+        <div class="timeline-dot dot-blue"></div>
+        <div class="timeline-info">
+          <strong>Versão Longa — Família / amigos próximos</strong>
+          <p>Grupos pequenos onde você já tem voz. Pode revelar que é seu produto.</p>
+        </div>
+        <div class="timeline-day">Hoje</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-dot dot-orange"></div>
+        <div class="timeline-info">
+          <strong>Versão Média — Grupos de imóveis/decoração</strong>
+          <p>Grupos com 50–300 pessoas. Tom de recomendação.</p>
+        </div>
+        <div class="timeline-day">+3 dias</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-dot dot-green"></div>
+        <div class="timeline-info">
+          <strong>Versão Curta — Grupos grandes de bairro/condomínio</strong>
+          <p>Grupos com muitas mensagens. Mensagem enxuta pra não irritar.</p>
+        </div>
+        <div class="timeline-day">+7 dias</div>
+      </div>
+    </div>
+
+    <!-- Versão Curta -->
+    <div class="post-card" id="card-wa1">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-whatsapp">Curta</span>
+          <span class="post-title">Para grupos grandes — impacto rápido</span>
+        </div>
+        <span class="timing-badge">Dia +7</span>
+      </div>
+      <div class="post-body" id="body-wa1">Galera, achei um app que gera lista de compras de mudança com IA — você informa o tamanho do ap, os cômodos e o padrão, e ele monta tudo priorizado por ambiente com estimativa de preço. Grátis pra usar: app.wemoveapp.co 🏠</div>
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <button class="btn btn-copy" onclick="copyPost('body-wa1', this)">📋 Copiar</button>
+          <span class="post-tip">Use em grupos com muitas mensagens</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-wa1', 'wa', this)"> Publicado
+        </label>
+      </div>
+    </div>
+
+    <!-- Versão Média -->
+    <div class="post-card" id="card-wa2">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-whatsapp">Média</span>
+          <span class="post-title">Para grupos de decoração e imóveis</span>
+        </div>
+        <span class="timing-badge">Dia +3</span>
+      </div>
+      <div class="post-body" id="body-wa2">Oi pessoal! Passando pra compartilhar uma ferramenta que me salvou na hora de planejar a mudança.
+
+É um app que usa IA pra gerar uma lista personalizada de tudo que você precisa comprar — organizado por cômodo, com prioridade (essencial vs. não essencial) e faixa de preço pra cada item. Você informa o tamanho do apê, os cômodos que tem e o padrão desejado, e a lista sai pronta em segundos.
+
+Dá pra editar tudo, marcar o que já comprou, ver quanto já gastou vs. o orçamento, e ainda compartilhar com o parceiro/a pra colaborar em tempo real.
+
+Plano gratuito tem bastante coisa. Achei muito mais útil do que aquelas listas genéricas de blog.
+
+app.wemoveapp.co — vale testar! 🏠</div>
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <button class="btn btn-copy" onclick="copyPost('body-wa2', this)">📋 Copiar</button>
+          <span class="post-tip">Grupos 50–300 pessoas, tem conversas de qualidade</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-wa2', 'wa', this)"> Publicado
+        </label>
+      </div>
+    </div>
+
+    <!-- Versão Longa -->
+    <div class="post-card" id="card-wa3">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-whatsapp">Longa</span>
+          <span class="post-title">Para família / amigos / grupos pequenos</span>
+        </div>
+        <span class="timing-badge">Hoje</span>
+      </div>
+      <div class="post-body" id="body-wa3">Oi pessoal! Uma dica pra quem está planejando mudança ou reforma 👇
+
+Sempre que alguém muda de apartamento, a parte mais caótica não é embalar caixa — é saber o que comprar, em que ordem e quanto vai custar. A maioria das pessoas impulsiona compras e no fim esquece metade do que precisa ou estoura o orçamento sem perceber.
+
+Encontrei um app brasileiro chamado WeMove que resolve exatamente isso. Você responde algumas perguntas sobre o imóvel (quantos m², quais cômodos, padrão desejado, orçamento) e a IA gera uma lista completa e priorizada — tudo separado por ambiente, com estimativa de preço mínimo e máximo de cada item.
+
+O que achei mais útil:
+✅ Lista pronta em menos de 1 minuto
+✅ Itens classificados por prioridade (o que comprar primeiro)
+✅ Controle de quanto já gastou vs. orçamento total
+✅ Compartilhamento com link — ótimo pra alinhar com parceiro ou família
+✅ Funciona offline depois de carregar
+
+Tem plano gratuito que já resolve bastante. Pra quem quer acesso ilimitado tem opção a partir de R$19,90 (pagamento único, sem mensalidade).
+
+Link direto: app.wemoveapp.co
+
+Se alguém testar, me conta o que achou! 🏠</div>
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <button class="btn btn-copy" onclick="copyPost('body-wa3', this)">📋 Copiar</button>
+          <span class="post-tip">Grupos pequenos onde você tem voz. Pode revelar que é seu produto.</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-wa3', 'wa', this)"> Publicado
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       REDDIT
+  ══════════════════════════════════════════ -->
+  <div class="section" id="section-reddit">
+    <div class="section-title">Posts para Reddit</div>
+    <div class="section-subtitle">Poste com intervalo mínimo de 5 dias entre os subs. Mesmo link em posts próximos pode ser filtrado como spam.</div>
+
+    <div class="timeline">
+      <div class="timeline-title">📅 Calendário sugerido</div>
+      <div class="timeline-row">
+        <div class="timeline-dot dot-blue"></div>
+        <div class="timeline-info">
+          <strong>r/brdev — [Show r/brdev]</strong>
+          <p>Terça a quinta, 9h–11h ou 19h–21h</p>
+        </div>
+        <div class="timeline-day">Semana 1</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-dot dot-orange"></div>
+        <div class="timeline-info">
+          <strong>r/frugalbrasileiro</strong>
+          <p>Sábado manhã, início do mês</p>
+        </div>
+        <div class="timeline-day">Semana 2</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-dot dot-purple"></div>
+        <div class="timeline-info">
+          <strong>r/investimentos</strong>
+          <p>Quarta-feira, 12h–14h</p>
+        </div>
+        <div class="timeline-day">Semana 3</div>
+      </div>
+    </div>
+
+    <!-- r/brdev -->
+    <div class="post-card" id="card-rd1">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-reddit">r/brdev</span>
+          <span class="post-title">[Show r/brdev] Indie hacker / projeto paralelo CLT</span>
+        </div>
+        <span class="timing-badge">Semana 1</span>
+      </div>
+      <div class="post-body" id="body-rd1">TÍTULO: [Show r/brdev] Lancei um app de planejamento de mudança com IA como projeto paralelo enquanto trabalho CLT — stack, o que aprendi e o que ainda está quebrado
+
+──────────────────────────────────────
+
+Fala pessoal. Depois de meses construindo nas madrugadas e fins de semana, coloquei no ar o WeMove — um app que usa IA pra gerar listas de compras personalizadas pra quem vai se mudar.
+
+A ideia veio de uma dor real: quando me mudei, fui em 4 lojas diferentes sem planejamento e comprei várias coisas erradas. Pensei "tem que ter jeito melhor que isso."
+
+**A stack (simples de propósito):**
+- Frontend: React + TypeScript + Vite + Tailwind + Zustand
+- Backend: Node.js + Express + pg (PostgreSQL direto, sem ORM)
+- Database/Auth: Supabase
+- IA: Groq API com Llama 3.3 70B
+- Deploy: Vercel (frontend) + Railway (API)
+- PWA configurado pra funcionar offline
+
+**Por que Groq e não OpenAI?**
+Latência. A geração da lista leva ~3s com Groq vs ~8-12s que testei com GPT-4o. Pra esse caso de uso, velocidade importa mais que qualidade marginal.
+
+**O que funcionou:**
+- Gerar listas em lote com batch insert foi mais rápido que eu esperava
+- Supabase Auth + RLS reduziu muito código de segurança
+- PWA sem quase nenhuma config extra com vite-plugin-pwa
+
+**O que ainda está quebrado / pendente:**
+- Sem testes automatizados (sim, eu sei)
+- Rate limiting é in-memory — não sobrevive a múltiplas instâncias
+- Monetização acabou de entrar, ainda não testei o fluxo de pagamento em produção
+
+O app está em app.wemoveapp.co — qualquer feedback técnico é muito bem-vindo. Podem me arrasar nos comentários, prefiro saber agora.
+
+Alguém mais aqui constrói projetos paralelos enquanto trabalha CLT? Como vocês gerenciam o tempo?</div>
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <button class="btn btn-copy" onclick="copyPost('body-rd1', this)">📋 Copiar</button>
+          <span class="post-tip">Seja honesto sobre o que está quebrado — gera credibilidade</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-rd1', 'rd', this)"> Publicado
+        </label>
+      </div>
+    </div>
+
+    <!-- r/frugalbrasileiro -->
+    <div class="post-card" id="card-rd2">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-reddit">r/frugalbrasileiro</span>
+          <span class="post-title">Economia prática na mudança — ferramenta como item 1 de 4</span>
+        </div>
+        <span class="timing-badge">Semana 2</span>
+      </div>
+      <div class="post-body" id="body-rd2">TÍTULO: Como eu planejei minha mudança sem estourar o orçamento — o sistema que usei (e uma ferramenta grátis que ajudou)
+
+──────────────────────────────────────
+
+Mudança é uma das situações onde mais fácil é gastar mais do que o planejado. Você entra na loja sem lista, sai com R$800 em coisas que não precisava e ainda esquece o essencial.
+
+O que me ajudou a manter o controle:
+
+**1. Listar ANTES de comprar qualquer coisa**
+Parece óbvio mas a maioria não faz. Eu usava uma planilha, mas recentemente descobri o WeMove (app.wemoveapp.co) — você informa o tamanho do ap, os cômodos e o orçamento, e ele gera uma lista priorizada com faixa de preço estimada pra cada item. Grátis pra usar.
+
+**2. Separar essencial de não-essencial**
+O app faz isso automaticamente, mas o exercício mental é importante: o que preciso pra morar vs. o que quero ter. Compre essencial primeiro, espere 30 dias, aí decide o resto.
+
+**3. Pesquisar preço antes de ir à loja**
+Com a lista pronta, pesquiso no Buscapé/Google Shopping antes de qualquer compra. A diferença de preço entre lojas pra móveis e eletrodomésticos pode ser 30-40%.
+
+**4. Comprar em etapas**
+Não tente mobiliar o apartamento inteiro no primeiro mês. Priorize cama, geladeira, fogão. O resto pode esperar e você vai ter mais calma pra pesquisar melhor.
+
+No fim, consegui me mudar gastando ~20% menos do que amigos que foram "no improviso". A lista prévia foi o maior fator.
+
+Alguém tem outras dicas de economia na hora da mudança?</div>
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <button class="btn btn-copy" onclick="copyPost('body-rd2', this)">📋 Copiar</button>
+          <span class="post-tip">A ferramenta é 1 de 4 dicas — não o ponto central. Sub é cético com promoção.</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-rd2', 'rd', this)"> Publicado
+        </label>
+      </div>
+    </div>
+
+    <!-- r/investimentos -->
+    <div class="post-card" id="card-rd3">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-reddit">r/investimentos</span>
+          <span class="post-title">Mudança como evento financeiro — perfil analítico</span>
+        </div>
+        <span class="timing-badge">Semana 3</span>
+      </div>
+      <div class="post-body" id="body-rd3">TÍTULO: Mudança residencial: como tratar como um projeto financeiro e evitar os erros mais comuns de gasto
+
+──────────────────────────────────────
+
+Mudança entra no top 3 de eventos onde as pessoas mais se surpreendem com o quanto gastaram. O custo médio de mobiliar um apartamento de 2 quartos no Brasil varia de R$15k a R$60k dependendo do padrão — e a maioria das pessoas subestima em 30-40%.
+
+Alguns princípios que aprendi (e vi outras pessoas ignorarem):
+
+**Crie um orçamento por categoria antes de comprar qualquer coisa**
+Sala, quarto, cozinha, banheiro, área de serviço. Cada cômodo tem um teto. Sem isso, você naturalmente vai gastar demais nos primeiros cômodos e ficar sem verba pro resto.
+
+**Classifique itens em essencial / não essencial**
+Cama, geladeira, fogão, chuveiro = você não vive sem. Sofá premium, TV grande, decoração = pode esperar. Comprar essencial primeiro protege o caixa pra decisões menos urgentes.
+
+**Estime o custo antes de ir às lojas**
+Tem uma ferramenta gratuita chamada WeMove (app.wemoveapp.co) — você informa os dados do imóvel e ela gera uma lista com estimativa de faixa de preço por item. Usei como ponto de partida pra calibrar meu orçamento antes de pesquisar os preços reais.
+
+**Separe uma reserva de 15% para imprevistos**
+Sempre tem algo que você esqueceu, ou que chegou danificado, ou que não coube no espaço.
+
+**Considere o custo de oportunidade de comprar tudo de uma vez**
+Se você tem o dinheiro investido rendendo, comprar parcelado em 12x sem juros pode ser mais inteligente do que resgatar tudo. Faça a conta.
+
+Alguém aqui já criou uma planilha específica pra planejar mudança? Curioso pra ver como outros estruturam isso.</div>
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <button class="btn btn-copy" onclick="copyPost('body-rd3', this)">📋 Copiar</button>
+          <span class="post-tip">Público analítico. Ferramenta aparece como "ponto de partida", não solução definitiva.</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-rd3', 'rd', this)"> Publicado
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       INSTAGRAM
+  ══════════════════════════════════════════ -->
+  <div class="section" id="section-instagram">
+    <div class="section-title">Instagram @wemoveapp</div>
+    <div class="section-subtitle">Estrutura do perfil e primeiro post carrossel. Foco em educação e salvamentos — o algoritmo premia posts salvos.</div>
+
+    <!-- Perfil -->
+    <div style="margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--gray-700);">🏗️ Configuração do Perfil</div>
+
+    <div class="ig-grid">
+      <div class="ig-card">
+        <h3>📋 Informações básicas</h3>
+        <div class="ig-field">
+          <label>Nome de usuário</label>
+          <div class="value">@wemoveapp</div>
+        </div>
+        <div class="ig-field">
+          <label>Nome do perfil</label>
+          <div class="value">WeMove | Planejamento de Mudança</div>
+        </div>
+        <div class="ig-field">
+          <label>Categoria</label>
+          <div class="value">Aplicativo · Software</div>
+        </div>
+        <div class="ig-field">
+          <label>Link na bio</label>
+          <div class="value">app.wemoveapp.co</div>
+        </div>
+        <div class="ig-field">
+          <label>Bio (150 chars)</label>
+          <div class="value" style="font-style: italic; background: var(--gray-50); padding: 10px; border-radius: 8px; font-size: 13px; line-height: 1.6;">
+            Planeje sua mudança com IA 🏠<br>
+            ✅ Lista personalizada em 1 min<br>
+            ✅ Prioridades + estimativa de custo<br>
+            ✅ Compartilhe com a família<br>
+            👇 Grátis pra começar
+          </div>
+        </div>
+      </div>
+
+      <div class="ig-card">
+        <h3>✅ Checklist de configuração</h3>
+        <ul class="checklist">
+          <li><input type="checkbox"> Criar conta @wemoveapp (Business account)</li>
+          <li><input type="checkbox"> Adicionar foto de perfil (logo WeMove)</li>
+          <li><input type="checkbox"> Preencher bio conforme modelo ao lado</li>
+          <li><input type="checkbox"> Adicionar link app.wemoveapp.co</li>
+          <li><input type="checkbox"> Criar Highlight "Como usar" (ícone 🏠)</li>
+          <li><input type="checkbox"> Criar Highlight "Dicas de mudança" (ícone 💡)</li>
+          <li><input type="checkbox"> Criar Highlight "Economize" (ícone 💰)</li>
+          <li><input type="checkbox"> Criar Highlight "Funcionalidades" (ícone ✨)</li>
+          <li><input type="checkbox"> Conectar ao Facebook Business (analytics)</li>
+          <li><input type="checkbox"> Publicar primeiro post (carrossel abaixo)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Identidade visual -->
+    <div class="ig-card" style="margin-bottom: 20px;">
+      <h3>🎨 Identidade visual dos posts</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 4px;">
+        <div class="ig-field">
+          <label>Cores principais</label>
+          <div class="value">
+            <span style="display:inline-block; width:14px; height:14px; background:#3B82F6; border-radius:3px; vertical-align:middle; margin-right:5px;"></span>#3B82F6 (blue)<br>
+            <span style="display:inline-block; width:14px; height:14px; background:#6366F1; border-radius:3px; vertical-align:middle; margin-right:5px;"></span>#6366F1 (indigo)
+          </div>
+        </div>
+        <div class="ig-field">
+          <label>Fonte sugerida (Canva)</label>
+          <div class="value">Inter Bold para títulos<br>Inter Regular para corpo</div>
+        </div>
+        <div class="ig-field">
+          <label>Proporção dos posts</label>
+          <div class="value">Feed: 1080×1080 (quadrado)<br>Stories: 1080×1920</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post 1 -->
+    <div style="margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--gray-700);">📸 Post 1 — Carrossel de estreia</div>
+
+    <div class="post-card" id="card-ig1">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-instagram">Carrossel</span>
+          <span class="post-title">5 erros que vão te fazer gastar mais na mudança</span>
+        </div>
+        <span class="timing-badge">Post de estreia</span>
+      </div>
+
+      <div style="padding: 16px 18px; background: var(--gray-50); border-bottom: 1px solid var(--gray-100);">
+        <div style="font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 12px;">🖼️ Estrutura dos slides (8 slides)</div>
+        <ul class="slide-list">
+          <li class="slide-item">
+            <div class="slide-num">1</div>
+            <div class="slide-content">
+              <strong>CAPA — Hook</strong>
+              <p>Fundo gradiente azul→índigo. Título grande: "5 erros que vão te fazer gastar mais na sua mudança 👇". Subtítulo menor: "Salva esse post antes de comprar qualquer coisa". Logo WeMove no canto inferior.</p>
+            </div>
+          </li>
+          <li class="slide-item">
+            <div class="slide-num">2</div>
+            <div class="slide-content">
+              <strong>Erro 1 — Comprar sem lista</strong>
+              <p>Ícone 📝. Título: "Comprar sem lista". Corpo: "Você entra na loja animado, sai com R$800 em coisas que não precisava e esquece a geladeira." Destaque: "Impulso + falta de planejamento = dinheiro jogado fora."</p>
+            </div>
+          </li>
+          <li class="slide-item">
+            <div class="slide-num">3</div>
+            <div class="slide-content">
+              <strong>Erro 2 — Mobiliar tudo no primeiro mês</strong>
+              <p>Ícone 🏃. Título: "Tentar mobiliar tudo de uma vez". Corpo: "Você estoura o orçamento nos primeiros cômodos e fica sem verba pra o que realmente importa." Destaque: "Priorize. O restante pode esperar 30 dias."</p>
+            </div>
+          </li>
+          <li class="slide-item">
+            <div class="slide-num">4</div>
+            <div class="slide-content">
+              <strong>Erro 3 — Ignorar medidas</strong>
+              <p>Ícone 📏. Título: "Não medir antes de comprar". Corpo: "O sofá que você amou não passou pela porta. A geladeira não coube no vão da cozinha." Destaque: "Meça tudo. Duas vezes."</p>
+            </div>
+          </li>
+          <li class="slide-item">
+            <div class="slide-num">5</div>
+            <div class="slide-content">
+              <strong>Erro 4 — Decoração antes do essencial</strong>
+              <p>Ícone 🛋️. Título: "Gastar em decoração antes do essencial". Corpo: "Quadros lindos na parede, mas dormindo em colchão no chão. Não existe certo ou errado — mas o orçamento vai sentir." Destaque: "Cama, geladeira, fogão. Depois o restante."</p>
+            </div>
+          </li>
+          <li class="slide-item">
+            <div class="slide-num">6</div>
+            <div class="slide-content">
+              <strong>Erro 5 — Não calcular orçamento total</strong>
+              <p>Ícone 💸. Título: "Não estimar o custo total antes". Corpo: "A maioria subestima o custo de mobiliar um apartamento em 30–40%. O choque vem na hora de pagar." Destaque: "Liste tudo antes de comprar qualquer coisa."</p>
+            </div>
+          </li>
+          <li class="slide-item">
+            <div class="slide-num">7</div>
+            <div class="slide-content">
+              <strong>A solução — WeMove</strong>
+              <p>Fundo gradiente. Logo WeMove. Texto: "Descreva seu apartamento → a IA gera a lista completa, organizada por cômodo, com prioridade e estimativa de preço. Em menos de 1 minuto." Mini screenshot da interface (se disponível).</p>
+            </div>
+          </li>
+          <li class="slide-item">
+            <div class="slide-num">8</div>
+            <div class="slide-content">
+              <strong>CTA Final</strong>
+              <p>Fundo branco ou azul claro. Texto grande: "Grátis pra começar". Subtítulo: "app.wemoveapp.co". Instrução: "👆 Link na bio". Rodapé: "@wemoveapp". Botão visual: "Testar agora →"</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div style="padding: 16px 18px; border-bottom: 1px solid var(--gray-100);">
+        <div style="font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 10px;">✍️ Legenda</div>
+        <div class="caption-block" id="body-ig-caption">Se você está planejando uma mudança, salva esse post antes de comprar qualquer coisa 📌
+
+Esses 5 erros são mais comuns do que parece — e o custo costuma aparecer só depois que o caminhão já foi embora.
+
+O erro que mais vejo: tentar mobiliar o apartamento inteiro no primeiro mês. Resultado? Dinheiro indo embora em compras por impulso e zero verba pra o que realmente importa.
+
+A gente criou o WeMove pra resolver isso: você descreve o apartamento e a IA gera uma lista completa, priorizada por cômodo, com estimativa de preço pra cada item. Em menos de 1 minuto.
+
+Grátis pra começar → link na bio 🏠
+
+—
+
+💬 Me conta nos comentários: qual foi o maior erro que você cometeu (ou quase cometeu) na sua mudança?</div>
+        <button class="btn btn-copy" onclick="copyPost('body-ig-caption', this)" style="margin-bottom: 14px;">📋 Copiar legenda</button>
+
+        <div style="font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 8px;">🏷️ Hashtags</div>
+        <div class="hashtag-block" id="body-ig-hashtags">#mudança #decoracao #apartamento #primeiroapartamento #organizacao #financaspessoais #economizar #morar #vidaindependente #mudançaresidencial #casanova #primeiracasa #planejamento #dicasdedecoração #apartamentopequeno #homeoffice #decoracaocasa #interiores #morarsobreu #morarcomestilo</div>
+        <button class="btn btn-copy" onclick="copyPost('body-ig-hashtags', this)" style="margin-top: 10px;">📋 Copiar hashtags</button>
+      </div>
+
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <span class="post-tip">Melhor horário: quarta ou quinta, 19h–21h. Priorize posts que geram salvamentos.</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-ig1', 'ig', this)"> Publicado
+        </label>
+      </div>
+    </div>
+
+    <!-- Próximos posts hint -->
+    <div class="ig-card">
+      <h3>📆 Ideias para os próximos posts</h3>
+      <ul style="list-style: none; font-size: 13px; color: var(--gray-600); line-height: 2;">
+        <li>📌 Post 2 — "Quanto custa mobiliar um apartamento de 2 quartos em 2025?" (carrossel por faixa de renda)</li>
+        <li>📌 Post 3 — "Checklist de mudança: tudo que você não pode esquecer" (lista para salvar)</li>
+        <li>📌 Post 4 — "Ordem certa para comprar os móveis" (carrossel por prioridade)</li>
+        <li>📌 Post 5 — "Como usar o WeMove passo a passo" (tutorial em fotos)</li>
+        <li>📌 Post 6 — "5 sites para pesquisar preço de móveis antes de comprar" (dica + WeMove)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PRODUCT HUNT
+  ══════════════════════════════════════════ -->
+  <div class="section" id="section-producthunt">
+    <div class="section-title">Product Hunt</div>
+    <div class="section-subtitle">Lançamento estruturado na maior plataforma de descoberta de produtos do mundo.</div>
+    <div class="placeholder">
+      <div class="placeholder-icon">🚀</div>
+      <h3>Em preparação</h3>
+      <p>Tagline, descrição, primeira mensagem para hunters e assets necessários.<br>Será adicionado após a primeira onda orgânica.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       AFILIADOS
+  ══════════════════════════════════════════ -->
+  <div class="section" id="section-afiliados">
+    <div class="section-title">Programas de Afiliados</div>
+    <div class="section-subtitle">Shopee Afiliados, Americanas Parceiros, Casas Bahia e Mobly.</div>
+    <div class="placeholder">
+      <div class="placeholder-icon">🤝</div>
+      <h3>Em preparação</h3>
+      <p>Roteiro de cadastro e integração para cada plataforma.<br>Será adicionado em breve.</p>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<script>
+  // ── Tab navigation ──
+  function showTab(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ── Copy to clipboard ──
+  function copyPost(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅ Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // ── Checkboxes & progress ──
+  const TOTAL = 6; // wa(3) + rd(3) — ig não conta pq é configuração
+
+  function markDone(cardId, group, checkbox) {
+    const card = document.getElementById(cardId);
+    if (checkbox.checked) {
+      card.classList.add('done');
+    } else {
+      card.classList.remove('done');
+    }
+    updateProgress();
+    saveDoneState();
+  }
+
+  function updateProgress() {
+    const checked = document.querySelectorAll(
+      '#card-wa1 input[type=checkbox]:checked, #card-wa2 input[type=checkbox]:checked, #card-wa3 input[type=checkbox]:checked, #card-rd1 input[type=checkbox]:checked, #card-rd2 input[type=checkbox]:checked, #card-rd3 input[type=checkbox]:checked'
+    ).length;
+    const pct = Math.round((checked / TOTAL) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = checked + ' de ' + TOTAL + ' publicados';
+
+    // Update tab badges
+    const waDone = document.querySelectorAll('#section-whatsapp input[type=checkbox]:checked').length;
+    const rdDone = document.querySelectorAll('#section-reddit input[type=checkbox]:checked').length;
+    const badge_wa = document.getElementById('badge-whatsapp');
+    const badge_rd = document.getElementById('badge-reddit');
+    if (waDone === 3) { badge_wa.textContent = '✓ 3/3'; badge_wa.classList.add('done'); }
+    else { badge_wa.textContent = waDone + '/3'; badge_wa.classList.remove('done'); }
+    if (rdDone === 3) { badge_rd.textContent = '✓ 3/3'; badge_rd.classList.add('done'); }
+    else { badge_rd.textContent = rdDone + '/3'; badge_rd.classList.remove('done'); }
+  }
+
+  // ── Persist state in localStorage ──
+  function saveDoneState() {
+    const state = {};
+    document.querySelectorAll('input[type=checkbox]').forEach((cb, i) => {
+      state['cb_' + i] = cb.checked;
+    });
+    try { localStorage.setItem('wemove_growth', JSON.stringify(state)); } catch(e) {}
+  }
+
+  function loadDoneState() {
+    try {
+      const state = JSON.parse(localStorage.getItem('wemove_growth') || '{}');
+      document.querySelectorAll('input[type=checkbox]').forEach((cb, i) => {
+        if (state['cb_' + i]) {
+          cb.checked = true;
+          const card = cb.closest('.post-card');
+          if (card) card.classList.add('done');
+        }
+      });
+    } catch(e) {}
+    updateProgress();
+  }
+
+  window.addEventListener('DOMContentLoaded', loadDoneState);
+</script>
+</body>
+</html>
