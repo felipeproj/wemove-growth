@@ -687,7 +687,8 @@ Alguém aqui já criou uma planilha específica pra planejar mudança? Curioso p
           <li><input type="checkbox"> Criar Highlight "Economize" (ícone 💰)</li>
           <li><input type="checkbox"> Criar Highlight "Funcionalidades" (ícone ✨)</li>
           <li><input type="checkbox"> Conectar ao Facebook Business (analytics)</li>
-          <li><input type="checkbox"> Publicar primeiro post (carrossel abaixo)</li>
+          <li><input type="checkbox"> Publicar post de apresentação do produto</li>
+          <li><input type="checkbox"> Publicar primeiro carrossel (5 erros)</li>
         </ul>
       </div>
     </div>
@@ -711,6 +712,59 @@ Alguém aqui já criou uma planilha específica pra planejar mudança? Curioso p
           <label>Proporção dos posts</label>
           <div class="value">Feed: 1080×1080 (quadrado)<br>Stories: 1080×1920</div>
         </div>
+      </div>
+    </div>
+
+    <!-- Post de Apresentação -->
+    <div style="margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--gray-700);">📸 Post 0 — Apresentação do produto</div>
+
+    <div class="post-card" id="card-ig0">
+      <div class="post-header">
+        <div class="post-header-left">
+          <span class="post-tag tag-instagram">Lançamento</span>
+          <span class="post-title">Apresentação oficial do WeMove</span>
+        </div>
+        <span class="timing-badge">Publicar primeiro</span>
+      </div>
+
+      <div style="padding: 16px 18px; background: var(--gray-50); border-bottom: 1px solid var(--gray-100);">
+        <div style="font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 8px;">🖼️ Imagem gerada</div>
+        <div style="font-size: 13px; color: var(--gray-600); line-height: 1.6;">
+          Post único (1080×1080px) · Fundo dark com identidade WeMove · Nome da marca + features + stats<br>
+          Arquivo: <code style="background: var(--gray-100); padding: 2px 6px; border-radius: 4px; font-size: 12px;">wemove-growth/posts/post_apresentacao.png</code>
+        </div>
+      </div>
+
+      <div style="padding: 16px 18px; border-bottom: 1px solid var(--gray-100);">
+        <div style="font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 10px;">✍️ Legenda</div>
+        <div class="caption-block" id="body-ig-apresentacao">Acabei de lançar o WeMove 📦
+
+Uma ferramenta que usa IA para gerar sua lista de mudança completa — organizada por cômodo, com prioridade e estimativa de custo.
+
+Você descreve seu apartamento, a IA monta a lista. Sem esquecimentos, sem compras impulsivas.
+
+✔ Lista personalizada em segundos
+✔ Organizada por ambiente
+✔ Edite, marque como comprado, compartilhe
+✔ 100% gratuito pra começar
+
+Se você está planejando uma mudança (ou vai planejar em breve), salva esse post.
+
+👉 wemoveapp.co — link na bio</div>
+        <button class="btn btn-copy" onclick="copyPost('body-ig-apresentacao', this)" style="margin-bottom: 14px;">📋 Copiar legenda</button>
+
+        <div style="font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 8px;">🏷️ Hashtags</div>
+        <div class="hashtag-block" id="body-ig-apresentacao-tags">#mudança #apartamento #primeiroapartamento #decoração #organização #casanova #mudançadeapartamento #planejamento #produtividade #IA #inteligenciaartificial #startupbrasil #indiemaker #buildinpublic #wemove</div>
+        <button class="btn btn-copy" onclick="copyPost('body-ig-apresentacao-tags', this)" style="margin-top: 10px;">📋 Copiar hashtags</button>
+      </div>
+
+      <div class="post-footer">
+        <div class="post-footer-left">
+          <span class="post-tip">Publicar este antes do carrossel. Melhor horário: 19h–21h (seg–qui).</span>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" onchange="markDone('card-ig0', 'ig', this)"> Publicado
+        </label>
       </div>
     </div>
 
